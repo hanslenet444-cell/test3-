@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>MyTube PRO - Plateforme vidéo premium</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MyTube PRO - Streaming vidéo HD avec bibliothèque personnelle et mini-player avancé">
+<meta name="theme-color" content="#9b59b6">
+
+<!-- Open Graph pour partage social -->
+<meta property="og:title" content="MyTube PRO">
+<meta property="og:description" content="Plateforme vidéo premium avec fonctionnalités avancées">
+<meta property="og:type" content="website">
+
+<style>
+/* ===== VARIABLES GLOBALES ===== */
+:root {
+  --bg: #f0e6ff;
+  --text: #1a1a1a;
+  --card: #ffffff;
+  --accent: #9b59b6;
+  --accent-hover: #8e44ad;
+  --secondary: #3498db;
+  --success: #2ecc71;
+  --danger: #e74c3c;
+  --warning: #f39c12;
+  --gray-100: #f8f9fa;
+  --gray-600: #6c757d;
+  --radius: 10px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --header-height: 60px;
+}
+
+.dark {
+  --bg: #0f0f0f;
+  --text: #ffffff;
+  --card: #1c1c1c;
+  --accent: #9b59b6;
+  --accent-hover: #a66bbe;
+  --gray-100: #2d2d2d;
+  --gray-600: #adb5bd;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== RESET & BASE ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== HEADER PREMIUM ===== */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, var(--accent), #6c3483);
+  color: #fff;
+  padding: 0 20px;
+  height: var(--header-height);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.4rem;
+  transition: var(--transition);
+}
+
+.logo:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.logo::before {
+  content: "▶";
+  font-size: 1.2em;
+}
+
+.search-container {
+  flex: 1;
+  max-width: 500px;
+  margin: 0 20px;
+  position: relative;
+}
+
+#search {
+  width: 100%;
+  padding: 10px 15px 10px 40px;
+  border: none;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 14px;
+  transition: var(--transition);
+  outline: none;
+}
+
+#search::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+#search:focus {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.header-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ===== SIDEBAR ===== */
+.container {
+  display: flex;
+  min-height: calc(100vh - var(--header-height));
+}
+
+.sidebar {
+  width: 240px;
+  background: var(--card);
+  padding: 20px 0;
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-section {
+  padding: 0 15px 15px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  margin-bottom: 15px;
+}
+
+.sidebar-section:last-child {
+  border-bottom: none;
+}
+
+.sidebar-section h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--gray-600);
+  letter-spacing: 0.5px;
+  margin: 20px 0 10px;
+  padding: 0 15px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--text);
+  padding: 12px 15px;
+  text-decoration: none;
+  border-radius: var(--radius);
+  margin: 2px 10px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.sidebar-link:hover, .sidebar-link.active {
+  background: var(--accent);
+  color: white;
+  transform: translateX(5px);
+}
+
+.sidebar-link .icon {
+  font-size: 1.1rem;
+  width: 24px;
+  text-align: center;
+}
+
+/* ===== VIDEO GRID ===== */
+.main-content {
+  flex: 1;
+  padding: 20px;
+}
+
+.page-title {
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.video-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-thumbnail {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+
+.card-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .card-thumbnail img {
+  transform: scale(1.05);
+}
+
+.duration-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: -webkit-box;
+ 
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-description {
+  font-size: 14px;
+  color: var(--gray-600);
+  margin-bottom: 12px;
+  display: -webkit-box;
+ ;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--gray-600);
+}
+
+/* ===== PLAYER PAGE ===== */
+#playerPage {
+  padding: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.player-header {
+  padding: 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--text);
+  padding: 8px;
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.back-btn:hover {
+  background: var(--gray-100);
+}
+
+.player-container {
+  padding: 20px;
+}
+
+#player video {
+  width: 100%;
+  border-radius: var(--radius);
+  background: #000;
+  box-shadow: var(--shadow-hover);
+}
+
+.video-info {
+  padding: 20px;
+}
+
+.video-actions {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: var(--gray-100);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--gray-600);
+  color: white;
+}
+
+/* ===== MINI PLAYER PRO ===== */
+#miniPlayer {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 320px;
+  height: 180px;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 9999;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  display: none;
+  border: 2px solid var(--accent);
+  resize: both;
+  overflow: hidden;
+  min-width: 200px;
+  min-height: 120px;
+}
+
+.mini-player-header {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  font-size: 12px;
+  cursor: move;
+}
+
+.mini-player-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.mini-player-actions button {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+}
+
+.mini-player-video {
+  width: 100%;
+  height: calc(100% - 32px);
+}
+
+.mini-player-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== COMMENTS ===== */
+.comments-section {
+  margin-top: 30px;
+  padding: 20px;
+  background: var(--card);
+  border-radius: var(--radius);
+}
+
+.comment-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.comment-input {
+  flex: 1;
+  padding: 12px 15px;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  transition: var(--transition);
+  resize: vertical;
+  min-height: 60px;
+  max-height: 150px;
+}
+
+.comment-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.comment {
+  display: flex;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.comment:last-child {
+  border-bottom: none;
+}
+
+.comment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--secondary));
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+.comment-content h4 {
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.comment-content p {
+  font-size: 14px;
+  color: var(--text);
+  opacity: 0.9;
+}
+
+.comment-time {
+  font-size: 12px;
+  color: var(--gray-600);
+  margin-top: 5px;
+}
+
+/* ===== LOADING & STATES ===== */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--gray-600);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--gray-100);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 15px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== TOAST NOTIFICATIONS ===== */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--accent);
+  color: white;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hover);
+  z-index: 10000;
+  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .video-list {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+  
+  .video-list {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+  
+  #miniPlayer {
+    width: 250px;
+    height: 140px;
+  }
+  
+  .header-actions {
+    gap: 8px;
+  }
+  
+  .search-container {
+    margin: 0 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-list {
+    grid-template-columns: 1fr;
+  }
+  
+  header {
+    padding: 0 10px;
+  }
+  
+  .logo span {
+    display: none;
+  }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.hidden {
+  display: none !important;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-new {
+  background: var(--success);
+  color: white;
+}
+
+.badge-popular {
+  background: var(--warning);
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo" onclick="goHome()">
+    <span>MyTube PRO</span>
+  </div>
+  
+  <div class="search-container">
+    <div class="search-icon">🔍</div>
+    <input type="text" id="search" placeholder="Rechercher des vidéos..." 
+           onkeyup="searchVideo()" autocomplete="off">
+  </div>
+  
+  <div class="header-actions">
+    <button class="icon-btn" onclick="toggleDark()" title="Changer de thème">
+      🌙
+    </button>
+    <button class="icon-btn" onclick="showLibrary()" title="Bibliothèque">
+      📁
+    </button>
+    
+  </div>
+</header>
+
+<div class="container">
+  <nav class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-link active" onclick="goHome()">
+        <span class="icon">🏠</span>
+        <span>Accueil</span>
+      </div>
+      <div class="sidebar-link" onclick="showLibrary()">
+        <span class="icon">📁</span>
+        <span>Bibliothèque</span>
+      </div>
+    </div>
+    
+    <div class="sidebar-section">
+      <h3>Explorer</h3>
+      <div class="sidebar-link" onclick="filterVideos('tendances')">
+        
+      </div>
+      <div class="sidebar-link" onclick="filterVideos('musique')">
+        <span class="icon">🎵</span>
+        <span>Musique</span>
+      </div>
+      <div class="sidebar-link" onclick="filterVideos('tutoriels')">
+        <span class="icon">📚</span>
+        <span>Tutoriels</span>
+      </div>
+    </div>
+    
+    
+  </nav>
+
+  <main class="main-content">
+    <!-- ACCUEIL - GRID VIDÉOS -->
+    <div id="homePage">
+      <h1 class="page-title">
+        <span class="icon">📺</span>
+        Recommandé pour vous
+      </h1>
+      
+      <div class="video-list" id="videos">
+        <!-- Vidéo 1 -->
+        <div class="card" onclick="openVideo('video/video2.mp4', 'image/background.jpeg', 'Paris la Nuit - Documentaire exclusif', 'Découvrez Paris sous un nouveau jour avec ce documentaire captivant tourné pendant 6 mois.', '12:34', 'tendances')">
+          <div class="card-thumbnail">
+            <img src="image/bacground.jpeg" alt="Paris la Nuit" loading="lazy">
+            <div class="duration-badge">12:34</div>
+            <div class="badge badge-new" style="position:absolute; top:10px; left:10px;">Nouveau</div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Paris la Nuit - Documentaire exclusif</h3>
+            <p class="card-description">Découvrez Paris sous un nouveau jour avec ce documentaire captivant tourné pendant 6 mois.</p>
+            <div class="card-meta">
+              <span>Documentaire</span>
+              <span>1.2M vues</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Vidéo 2 -->
+        <div class="card" onclick="openVideo('video/video2.mp4', 'image/thumb2.jpg', 'Gâteau Chocolat Fondant - Recette Pro', 'La recette ultime du gâteau au chocolat fondant avec des techniques professionnelles.', '18:45', 'tutoriels')">
+          <div class="card-thumbnail">
+            <img src="image/thumb2.jpg" alt="Gâteau Chocolat" loading="lazy">
+            <div class="duration-badge">18:45</div>
+            <div class="badge badge-popular" style="position:absolute; top:10px; left:10px;">Populaire</div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Gâteau Chocolat Fondant - Recette Pro</h3>
+            <p class="card-description">La recette ultime du gâteau au chocolat fondant avec des techniques professionnelles.</p>
+            <div class="card-meta">
+              <span>Cuisine</span>
+              <span>850K vues</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Vidéo 3 -->
+        <div class="card" onclick="openVideo('https://www.youtube.com/embed/dQw4w9WgXcQ', 'image/thumb3.jpg', 'Voyage en Islande - Aurores Boréales', 'Expérience immersive dans les paysages magnifiques de l\'Islande avec des aurores boréales spectaculaires.', '22:15', 'tendances')">
+          <div class="card-thumbnail">
+            <img src="image/thumb3.jpg" alt="Islande Aurores Boréales" loading="lazy">
+            <div class="duration-badge">22:15</div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Voyage en Islande - Aurores Boréales</h3>
+            <p class="card-description">Expérience immersive dans les paysages magnifiques de l'Islande avec des aurores boréales spectaculaires.</p>
+            <div class="card-meta">
+              <span>Voyage</span>
+              <span>2.5M vues</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Vidéo 4 -->
+        <div class="card" onclick="openVideo('video/video4.mp4', 'image/thumb4.jpg', 'Yoga du Matin - Routine Complète', 'Commencez votre journée avec cette routine de yoga complète pour le corps et l\'esprit.', '15:30', 'tutoriels')">
+          <div class="card-thumbnail">
+            <img src="image/thumb4.jpg" alt="Yoga du Matin" loading="lazy">
+            <div class="duration-badge">15:30</div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Yoga du Matin - Routine Complète</h3>
+            <p class="card-description">Commencez votre journée avec cette routine de yoga complète pour le corps et l'esprit.</p>
+            <div class="card-meta">
+              <span>Santé</span>
+              <span>950K vues</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE LECTURE VIDÉO -->
+    <div id="playerPage" class="hidden">
+      <div class="player-header">
+        <button class="back-btn" onclick="goHome()">
+          ←
+        </button>
+        <h2 id="videoTitle">Titre de la vidéo</h2>
+      </div>
+      
+      <div class="player-container">
+        <div id="player" class="flex-center">
+          <div class="loading">
+            <div class="spinner"></div>
+            <p>Chargement de la vidéo...</p>
+          </div>
+        </div>
+        
+        <div class="video-info">
+          <div class="video-actions">
+            <button class="btn btn-primary" onclick="addToLibrary()">
+              <span>+</span> Ajouter à la bibliothèque
+            </button>
+            <button class="btn btn-secondary" onclick="toggleLike()">
+              <span id="likeIcon">👍</span> <span id="likeCount">0</span>
+            </button>
+            <button class="btn btn-secondary" onclick="shareVideo()">
+              <span>↗</span> Partager
+            </button>
+          </div>
+          
+          <h3>Description</h3>
+          <p id="desc" class="video-description"></p>
+          
+          <div class="comments-section">
+            <h3>Commentaires <span id="commentCount">(0)</span></h3>
+            <div class="comment-form">
+              <textarea class="comment-input" id="commentInput" 
+                        placeholder="Ajouter un commentaire..."></textarea>
+              <button class="btn btn-primary" onclick="addComment()">
+                Publier
+              </button>
+            </div>
+            <div id="comments">
+              <!-- Commentaires chargés dynamiquement -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE BIBLIOTHÈQUE -->
+    <div id="libraryPage" class="hidden">
+      <h1 class="page-title">
+        <span class="icon">📁</span>
+        Ma Bibliothèque
+        <span class="badge" id="libraryCount">0</span>
+      </h1>
+      
+      <div id="libList" class="video-list">
+        <!-- Vidéos de la bibliothèque chargées dynamiquement -->
+        <div class="loading" id="libraryEmpty">
+          <p>Votre bibliothèque est vide</p>
+          <p>Ajoutez des vidéos pour les retrouver ici</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MINI PLAYER -->
+<div id="miniPlayer" class="hidden">
+  <div class="mini-player-header">
+    <span class="text-truncate" id="miniPlayerTitle">Lecture en cours</span>
+    <div class="mini-player-actions">
+      <button onclick="toggleMiniPlayerMute()">🔊</button>
+      <button onclick="closeMiniPlayer()">✕</button>
+    </div>
+  </div>
+  <div class="mini-player-video" id="miniPlayerVideo"></div>
+</div>
+
+<!-- TOAST NOTIFICATIONS -->
+<div id="toast" class="toast hidden">
+  <span id="toastMessage"></span>
+</div>
+
+<script>
+// ===== ÉTAT GLOBAL =====
+let state = {
+  currentVideo: null,
+  library: JSON.parse(localStorage.getItem("mytube_library") || "[]"),
+  likes: JSON.parse(localStorage.getItem("mytube_likes") || "{}"),
+  comments: JSON.parse(localStorage.getItem("mytube_comments") || "[]"),
+  theme: localStorage.getItem("mytube_theme") || "light"
+};
+
+// ===== INITIALISATION =====
+document.addEventListener('DOMContentLoaded', () => {
+  // Appliquer le thème sauvegardé
+  if (state.theme === 'dark') {
+    document.body.classList.add('dark');
+  }
+  
+  // Mettre à jour le compteur de bibliothèque
+  updateLibraryCount();
+  
+  // Initialiser les événements globaux
+  initKeyboardShortcuts();
+});
+
+// ===== THÈME =====
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
+  state.theme = isDark ? 'dark' : 'light';
+  localStorage.setItem('mytube_theme', state.theme);
+  showToast(`Mode ${isDark ? 'sombre' : 'clair'} activé`);
+}
+
+// ===== NAVIGATION =====
+function goHome() {
+  showPage('homePage');
+  updateActiveNav('home');
+}
+
+function showLibrary() {
+  showPage('libraryPage');
+  updateActiveNav('library');
+  renderLibrary();
+}
+
+function showPage(pageId) {
+  ['homePage', 'playerPage', 'libraryPage'].forEach(id => {
+    document.getElementById(id).classList.toggle('hidden', id !== pageId);
+  });
+  
+  // Cacher le mini-player sur certaines pages
+  if (pageId !== 'playerPage') {
+    document.getElementById('miniPlayer').classList.add('hidden');
+  }
+}
+
+function updateActiveNav(activeItem) {
+  document.querySelectorAll('.sidebar-link').forEach(link => {
+    link.classList.remove('active');
+  });
+  
+  if (activeItem === 'home') {
+    document.querySelector('.sidebar-link:nth-child(1)').classList.add('active');
+  } else if (activeItem === 'library') {
+    document.querySelector('.sidebar-link:nth-child(2)').classList.add('active');
+  }
+}
+
+// ===== GESTION DES VIDÉOS =====
+function openVideo(src, thumb, title, description, duration, category) {
+  state.currentVideo = { src, thumb, title, description, duration, category };
+  
+  showPage('playerPage');
+  
+  // Mettre à jour l'interface du lecteur
+  document.getElementById('videoTitle').textContent = title;
+  document.getElementById('desc').textContent = description;
+  
+  // Créer le lecteur vidéo avec un timeout pour simuler le chargement
+  const player = document.getElementById('player');
+  player.innerHTML = `
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Chargement de la vidéo...</p>
+    </div>
+  `;
+  
+  // Simuler un chargement puis afficher la vidéo
+  setTimeout(() => {
+    player.innerHTML = `
+      <video controls autoplay poster="${thumb}" style="width:100%; border-radius:10px;">
+        <source src="${src}" type="video/mp4">
+        Votre navigateur ne supporte pas la lecture vidéo.
+      </video>
+    `;
+    
+    // Ajouter un gestionnaire d'erreur pour la vidéo
+    const videoElement = player.querySelector('video');
+    if (videoElement) {
+      videoElement.addEventListener('error', (e) => {
+        player.innerHTML = `
+          <div class="loading">
+            <p style="color: var(--danger);">Erreur de chargement de la vidéo</p>
+            <p>Vérifiez le chemin du fichier ou votre connexion internet</p>
+          </div>
+        `;
+      });
+    }
+  }, 800);
+  
+  // Initialiser le mini-player
+  initMiniPlayer(src, title);
+  
+  // Charger les commentaires
+  loadComments();
+  
+  // Mettre à jour les likes
+  updateLikeDisplay();
+}
+
+// ===== MINI PLAYER AVANCÉ =====
+function initMiniPlayer(src, title) {
+  const miniPlayer = document.getElementById('miniPlayer');
+  const miniPlayerVideo = document.getElementById('miniPlayerVideo');
+  
+  miniPlayer.classList.remove('hidden');
+  
+  // CORRECTION ERÈ 1: Kreye yon videyo ki fonksyone byen
+  miniPlayerVideo.innerHTML = `
+    <video autoplay muted playsinline style="width:100%; height:100%; object-fit:cover;">
+      <source src="${src}" type="video/mp4">
+    </video>
+  `;
+  
+  document.getElementById('miniPlayerTitle').textContent = title;
+  
+  // Rendre le mini-player redimensionnable et déplaçable
+  makeResizableAndDraggable(miniPlayer);
+}
+
+function makeResizableAndDraggable(element) {
+  let isDragging = false;
+  let startX, startY, startLeft, startTop;
+  
+  // CORRECTION: Sèlman header la ki dwe draggable
+  const header = element.querySelector('.mini-player-header');
+  if (!header) return;
+  
+  header.addEventListener('mousedown', startDrag);
+  header.addEventListener('touchstart', startDrag);
+  
+  function startDrag(e) {
+    isDragging = true;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    
+    startX = clientX;
+    startY = clientY;
+    startLeft = element.offsetLeft;
+    startTop = element.offsetTop;
+    
+    document.addEventListener('mousemove', drag);
+    document.addEventListener('mouseup', stopDrag);
+    document.addEventListener('touchmove', drag);
+    document.addEventListener('touchend', stopDrag);
+    
+    e.preventDefault();
+  }
+  
+  function drag(e) {
+    if (!isDragging) return;
+    
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    
+    const dx = clientX - startX;
+    const dy = clientY - startY;
+    
+    element.style.left = (startLeft + dx) + 'px';
+    element.style.top = (startTop + dy) + 'px';
+    element.style.right = 'auto';
+    element.style.bottom = 'auto';
+    
+    e.preventDefault();
+  }
+  
+  function stopDrag() {
+    isDragging = false;
+    document.removeEventListener('mousemove', drag);
+    document.removeEventListener('mouseup', stopDrag);
+    document.removeEventListener('touchmove', drag);
+    document.removeEventListener('touchend', stopDrag);
+  }
+}
+
+function closeMiniPlayer() {
+  document.getElementById('miniPlayer').classList.add('hidden');
+}
+
+function toggleMiniPlayerMute() {
+  const video = document.querySelector('#miniPlayerVideo video');
+  if (video) {
+    video.muted = !video.muted;
+    showToast(video.muted ? 'Mini-player muet' : 'Mini-player avec son');
+  }
+}
+
+// ===== BIBLIOTHÈQUE =====
+function addToLibrary() {
+  if (!state.currentVideo) {
+    showToast('Aucune vidéo en cours de lecture');
+    return;
+  }
+  
+  // CORRECTION ERÈ 2: Verifye si videyo a deja nan bibliyotèk la
+  const videoExists = state.library.some(video => 
+    video.src === state.currentVideo.src && 
+    video.title === state.currentVideo.title
+  );
+  
+  if (!videoExists) {
+    state.library.push({
+      ...state.currentVideo,
+      addedAt: new Date().toISOString()
+    });
+    localStorage.setItem("mytube_library", JSON.stringify(state.library));
+    updateLibraryCount();
+    showToast('Vidéo ajoutée à la bibliothèque');
+  } else {
+    showToast('Cette vidéo est déjà dans votre bibliothèque');
+  }
+}
+
+function renderLibrary() {
+  const libList = document.getElementById('libList');
+  
+  if (state.library.length === 0) {
+    libList.innerHTML = `
+      <div class="loading">
+        <p>Votre bibliothèque est vide</p>
+        <p>Ajoutez des vidéos pour les retrouver ici</p>
+      </div>
+    `;
+    return;
+  }
+  
+  // Trier par date d'ajout (plus récent en premier)
+  const sortedLibrary = [...state.library].sort((a, b) => 
+    new Date(b.addedAt || 0) - new Date(a.addedAt || 0)
+  );
+  
+  libList.innerHTML = sortedLibrary.map(video => `
+    <div class="card" onclick="openVideo('${video.src}', '${video.thumb}', '${video.title}', '${video.description}', '${video.duration}', '${video.category}')">
+      <div class="card-thumbnail">
+        <img src="${video.thumb}" alt="${video.title}" loading="lazy">
+        ${video.duration ? `<div class="duration-badge">${video.duration}</div>` : ''}
+      </div>
+      <div class="card-content">
+        <h3 class="card-title">${video.title}</h3>
+        <p class="card-description">${video.description}</p>
+        <div class="card-meta">
+          <span>Ajouté le ${new Date(video.addedAt).toLocaleDateString('fr-FR')}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateLibraryCount() {
+  document.getElementById('libraryCount').textContent = state.library.length;
+}
+
+// ===== INTERACTIONS SOCIALES =====
+function toggleLike() {
+  if (!state.currentVideo) {
+    showToast('Aucune vidéo en cours de lecture');
+    return;
+  }
+  
+  const videoId = state.currentVideo.src;
+  const likeCountEl = document.getElementById('likeCount');
+  const likeIconEl = document.getElementById('likeIcon');
+  
+  let currentCount = parseInt(likeCountEl.textContent) || 0;
+  
+  if (state.likes[videoId]) {
+    delete state.likes[videoId];
+    likeIconEl.textContent = '👍';
+    currentCount = Math.max(0, currentCount - 1);
+  } else {
+    state.likes[videoId] = true;
+    likeIconEl.textContent = '❤️';
+    currentCount += 1;
+  }
+  
+  likeCountEl.textContent = currentCount;
+  localStorage.setItem("mytube_likes", JSON.stringify(state.likes));
+  
+  showToast(state.likes[videoId] ? 'Vidéo likée' : 'Like retiré');
+}
+
+function updateLikeDisplay() {
+  if (!state.currentVideo) return;
+  
+  const videoId = state.currentVideo.src;
+  const likeCountEl = document.getElementById('likeCount');
+  const likeIconEl = document.getElementById('likeIcon');
+  
+  let baseCount = Math.floor(Math.random() * 100) + 50; // Simulation
+  if (state.likes[videoId]) {
+    likeIconEl.textContent = '❤️';
+    baseCount += 1;
+  } else {
+    likeIconEl.textContent = '👍';
+  }
+  
+  likeCountEl.textContent = baseCount;
+}
+
+function shareVideo() {
+  if (!state.currentVideo) {
+    showToast('Aucune vidéo à partager');
+    return;
+  }
+  
+  const shareData = {
+    title: state.currentVideo.title,
+    text: state.currentVideo.description,
+    url: window.location.href,
+  };
+  
+  if (navigator.share && navigator.canShare(shareData)) {
+    navigator.share(shareData)
+      .then(() => showToast('Vidéo partagée avec succès'))
+      .catch(err => console.log('Erreur de partage:', err));
+  } else {
+    // Fallback: copier le lien
+    navigator.clipboard.writeText(window.location.href)
+      .then(() => showToast('Lien copié dans le presse-papier'))
+      .catch(err => {
+        // Fallback pour anciens navigateurs
+        const textArea = document.createElement('textarea');
+        textArea.value = window.location.href;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showToast('Lien copié dans le presse-papier');
+      });
+  }
+}
+
+// ===== COMMENTAIRES =====
+function addComment() {
+  const input = document.getElementById('commentInput');
+  const text = input.value.trim();
+  
+  if (!text) {
+    showToast('Veuillez écrire un commentaire');
+    return;
+  }
+  
+  if (!state.currentVideo) {
+    showToast('Aucune vidéo en cours de lecture');
+    return;
+  }
+  
+  const comment = {
+    id: Date.now(),
+    videoId: state.currentVideo.src,
+    author: "Vous",
+    text: text,
+    timestamp: new Date().toLocaleString('fr-FR'),
+    avatar: "👤"
+  };
+  
+  state.comments.push(comment);
+  localStorage.setItem("mytube_comments", JSON.stringify(state.comments));
+  
+  // Ajouter le commentaire à l'affichage
+  const commentsContainer = document.getElementById('comments');
+  const commentElement = document.createElement('div');
+  commentElement.className = 'comment';
+  commentElement.innerHTML = `
+    <div class="comment-avatar">${comment.avatar}</div>
+    <div class="comment-content">
+      <h4>${comment.author}</h4>
+      <p>${comment.text}</p>
+      <div class="comment-time">${comment.timestamp}</div>
+    </div>
+  `;
+  
+  // Insérer au début
+  if (commentsContainer.firstChild) {
+    commentsContainer.insertBefore(commentElement, commentsContainer.firstChild);
+  } else {
+    commentsContainer.appendChild(commentElement);
+  }
+  
+  input.value = '';
+  updateCommentCount();
+  showToast('Commentaire publié');
+}
+
+function loadComments() {
+  if (!state.currentVideo) return;
+  
+  const videoId = state.currentVideo.src;
+  const videoComments = state.comments
+    .filter(c => c.videoId === videoId)
+    .sort((a, b) => b.id - a.id); // Plus récent en premier
+  
+  const commentsContainer = document.getElementById('comments');
+  
+  if (videoComments.length > 0) {
+    commentsContainer.innerHTML = videoComments.map(comment => `
+      <div class="comment">
+        <div class="comment-avatar">${comment.avatar}</div>
+        <div class="comment-content">
+          <h4>${comment.author}</h4>
+          <p>${comment.text}</p>
+          <div class="comment-time">${comment.timestamp}</div>
+        </div>
+      </div>
+    `).join('');
+  } else {
+    commentsContainer.innerHTML = '<p class="loading">Aucun commentaire. Soyez le premier à commenter !</p>';
+  }
+  
+  updateCommentCount();
+}
+
+function updateCommentCount() {
+  if (!state.currentVideo) return;
+  
+  const videoId = state.currentVideo.src;
+  const count = state.comments.filter(c => c.videoId === videoId).length;
+  document.getElementById('commentCount').textContent = `(${count})`;
+}
+
+// ===== RECHERCHE =====
+function searchVideo() {
+  const query = document.getElementById('search').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('#homePage .card');
+  
+  if (!query) {
+    cards.forEach(card => card.style.display = '');
+    return;
+  }
+  
+  let visibleCount = 0;
+  cards.forEach(card => {
+    const title = card.querySelector('.card-title').textContent.toLowerCase();
+    const desc = card.querySelector('.card-description').textContent.toLowerCase();
+    
+    const matches = title.includes(query) || desc.includes(query);
+    card.style.display = matches ? '' : 'none';
+    if (matches) visibleCount++;
+  });
+  
+  if (visibleCount === 0 && query.length > 0) {
+    showToast('Aucun résultat trouvé pour "' + query + '"');
+  }
+}
+
+// ===== FILTRES =====
+function filterVideos(category) {
+  const cards = document.querySelectorAll('#homePage .card');
+  let visibleCount = 0;
+  
+  cards.forEach(card => {
+    const onclickAttr = card.getAttribute('onclick') || '';
+    const hasCategory = onclickAttr.includes(`'${category}'`);
+    
+    if (category === 'all' || hasCategory) {
+      card.style.display = '';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  
+  updateActiveNav('home');
+  const categoryName = getCategoryName(category);
+  showToast(visibleCount > 0 
+    ? `${visibleCount} vidéo(s) dans "${categoryName}"` 
+    : `Aucune vidéo dans "${categoryName}"`);
+}
+
+function getCategoryName(category) {
+  const names = {
+    'tendances': 'Tendances',
+    'musique': 'Musique',
+    'tutoriels': 'Tutoriels',
+    'all': 'Toutes les catégories'
+  };
+  return names[category] || category;
+}
+
+// ===== UTILITAIRES =====
+function showToast(message, duration = 3000) {
+  const toast = document.getElementById('toast');
+  const toastMessage = document.getElementById('toastMessage');
+  
+  // Annuler tout timeout précédent
+  if (toast._timeout) {
+    clearTimeout(toast._timeout);
+  }
+  
+  toastMessage.textContent = message;
+  toast.classList.add('show');
+  
+  toast._timeout = setTimeout(() => {
+    toast.classList.remove('show');
+  }, duration);
+}
+
+function initKeyboardShortcuts() {
+  document.addEventListener('keydown', (e) => {
+    // Ignorer si l'utilisateur est en train de taper dans un champ
+    if (e.target.matches('input, textarea, [contenteditable="true"]')) {
+      return;
+    }
+    
+    // Échapper pour retourner à l'accueil
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (!document.getElementById('homePage').classList.contains('hidden')) {
+        document.getElementById('search').focus();
+      } else {
+        goHome();
+      }
+    }
+    
+    // Barre d'espace pour play/pause dans le mini-player
+    if (e.key === ' ' && !document.getElementById('miniPlayer').classList.contains('hidden')) {
+      e.preventDefault();
+      const video = document.querySelector('#miniPlayerVideo video');
+      if (video) {
+        video.paused ? video.play() : video.pause();
+      }
+    }
+    
+    // / pour focus la recherche
+    if (e.key === '/' && !e.target.matches('input')) {
+      e.preventDefault();
+      document.getElementById('search').focus();
+    }
+    
+    // Ctrl/Cmd + L pour bibliothèque
+    if ((e.ctrlKey || e.metaKey) && e.key === 'l') {
+      e.preventDefault();
+      showLibrary();
+    }
+  });
+}
+
+function toggleUserMenu() {
+  showToast('Menu utilisateur - Fonctionnalité à venir dans la prochaine version');
+}
+
+// ===== PRÉCHARGEMENT DES IMAGES =====
+function preloadImages() {
+  const imagePaths = [
+    'image/thumb1.jpg',
+    'image/thumb2.jpg', 
+    'image/thumb3.jpg',
+    'image/thumb4.jpg'
+  ];
+  
+  imagePaths.forEach(path => {
+    const img = new Image();
+    img.src = path;
+    img.onload = () => console.log(`Image préchargée: ${path}`);
+    img.onerror = () => console.warn(`Échec du préchargement: ${path}`);
+  });
+}
+
+// Démarrer le préchargement des images
+window.addEventListener('load', preloadImages);
+</script>
+
+</body>
+</html>
